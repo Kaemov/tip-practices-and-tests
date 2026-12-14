@@ -1,3 +1,10 @@
+/* Практическая работа № 4. Проверка формы и сохранение данных
+Убрал пробелы по краям названия через trim(). Строку из одних пробелов
+форма отклонила. Добавил задачу 20 «Изучить localStorage» и обновил страницу.
+Проверил список и запись в localStorage. Задача сохранилась с высоким
+приоритетом и статусом completed = false.
+*/
+
 import { demoTasks } from '../common/tasks.mjs';
 import { validateTaskDraft } from './validation.mjs';
 import { loadTasks, saveTasks } from './storage.mjs';

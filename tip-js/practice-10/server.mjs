@@ -1,3 +1,10 @@
+/* Практическая работа № 10. Маршруты чтения и записи
+Для GET использовал readRoute, для POST, PATCH и DELETE — writeRoute.
+В обработчике PATCH разобрал JSON и проверил, что completed имеет
+логический тип. Отправил PATCH /api/tasks/4 с телом {"completed":true}.
+В ответ получил код 200 и задачу 4 со статусом completed = true.
+*/
+
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { demoTasks } from '../common/tasks.mjs';

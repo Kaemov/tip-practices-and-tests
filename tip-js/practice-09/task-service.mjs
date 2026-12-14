@@ -1,3 +1,10 @@
+/* Практическая работа № 9. Проверка GET и POST на сервере
+Для GET /api/tasks?completed=true сравнил параметр со строкой 'true'
+и отобрал выполненные задачи. Получил код 200 и записи с id 1 и 10.
+Затем отправил POST /api/tasks с пустым названием. Сервер вернул 400
+и сообщение «Введите название задачи.» в errors.title. Запись не добавилась.
+*/
+
 export function readTasks(tasks, params) {
   const completed = params.get('completed');
   const priority = params.get('priority');
