@@ -1,4 +1,4 @@
-#include <QApplication>
+#include "../report_snapshot.h"
 #include <QFile>
 #include <QFileDialog>
 #include <QMessageBox>
@@ -59,7 +59,17 @@ int main(int argc, char **argv)
         if (!path.isEmpty() && !saveText(path, editor->toPlainText()))
             QMessageBox::warning(&window, "Ошибка", "Не удалось записать файл.");
     });
-    window.resize(520, 360);
+    window.resize(520, 300);
+    if (app.arguments().contains("--snapshot-dir")) {
+        QTemporaryDir directory;
+        const QString path = directory.filePath("text.txt");
+        const QString sample = "Первая строка\nВторая строка";
+        QString contents;
+        if (!directory.isValid() || !saveText(path, sample) ||
+            !readText(path, contents) || contents != sample) return 1;
+        editor->setPlainText(contents);
+        return captureResult(window, snapshotDirectory(app), "pr07") ? 0 : 1;
+    }
     window.show();
     return app.exec();
 }

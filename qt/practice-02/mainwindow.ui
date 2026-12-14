@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="windowTitle"><string>ПР № 2 — калькулятор</string></property>
+  <widget class="QWidget" name="centralWidget">
+   <layout class="QFormLayout" name="formLayout">
+    <item row="0" column="0"><widget class="QLabel" name="firstNumberLabel"><property name="text"><string>Первое число</string></property></widget></item>
+    <item row="0" column="1"><widget class="QLineEdit" name="firstNumber"></widget></item>
+    <item row="1" column="0"><widget class="QLabel" name="secondNumberLabel"><property name="text"><string>Второе число</string></property></widget></item>
+    <item row="1" column="1"><widget class="QLineEdit" name="secondNumber"></widget></item>
+    <item row="3" column="0"><widget class="QLabel" name="resultValueLabel"><property name="text"><string>Результат</string></property></widget></item>
+    <item row="3" column="1"><widget class="QLabel" name="resultValue"></widget></item>
+    <item row="2" column="0" colspan="2"><layout class="QHBoxLayout" name="operationLayout">
+     <item><widget class="QPushButton" name="addButton"><property name="text"><string>+</string></property></widget></item>
+     <item><widget class="QPushButton" name="subtractButton"><property name="text"><string>-</string></property></widget></item>
+     <item><widget class="QPushButton" name="multiplyButton"><property name="text"><string>*</string></property></widget></item>
+     <item><widget class="QPushButton" name="divideButton"><property name="text"><string>/</string></property></widget></item>
+    </layout></item>
+   </layout>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

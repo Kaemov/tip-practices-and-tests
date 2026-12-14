@@ -1,6 +1,7 @@
 #include "../report_snapshot.h"
 #include <QApplication>
-#include <QComboBox>
+#include <QHBoxLayout>
+#include <QRadioButton>
 #include <QDate>
 #include <QFormLayout>
 #include <QLineEdit>
@@ -71,8 +72,11 @@ int main(int argc, char **argv)
     };
     auto *login = input("Логин");
     auto *name = input("Фамилия, имя, отчество");
-    auto *gender = new QComboBox;
-    gender->addItems({"Выберите", "Женский", "Мужской"});
+    auto *gender = new QHBoxLayout;
+    auto *female = new QRadioButton("Женский");
+    auto *male = new QRadioButton("Мужской");
+    gender->addWidget(female);
+    gender->addWidget(male);
     form->addRow("Пол", gender);
     auto *passport = input("Паспорт");
     auto *birthday = input("Дата рождения");
@@ -85,7 +89,7 @@ int main(int argc, char **argv)
     const auto dir = snapshotDirectory(app);
     QObject::connect(submit, &QPushButton::clicked, &window, [&] {
         Draft draft{login->text().trimmed(), name->text(),
-                    gender->currentIndex() ? gender->currentText() : QString{},
+                    male->isChecked() ? male->text() : (female->isChecked() ? female->text() : QString{}),
                     passport->text(), birthday->text(), phone->text(), email->text().trimmed()};
         const auto error = validate(draft);
         QMessageBox message(error.isEmpty() ? QMessageBox::Information : QMessageBox::Warning,
@@ -103,7 +107,7 @@ int main(int argc, char **argv)
         window.resize(590, 290);
         login->setText("student");
         name->setText("Иванов Иван Иванович");
-        gender->setCurrentIndex(2);
+        male->setChecked(true);
         passport->setText("4211 324521");
         birthday->setText("01.08.2005");
         phone->setText("+7-900-000-00-00");
