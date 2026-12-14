@@ -1,10 +1,3 @@
-/* Практическая работа № 8. Загрузка задач в React
-Вынес запрос к API в хук useTaskData. Для проверки вывел в консоль
-isLoading и длину массива задач.
-До ответа получил true 0, после ответа — false 6. Загрузка завершилась,
-в списке появилось шесть задач.
-*/
-
 const { useEffect, useState } = React;
 
 export function useTaskData(api) {

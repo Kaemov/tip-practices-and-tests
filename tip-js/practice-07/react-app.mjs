@@ -1,10 +1,3 @@
-/* Практическая работа № 7. Фильтрация в React
-В App сохранил выбранный фильтр через useState. Компонент TaskFilters
-меняет его по нажатию кнопки, а TaskList выводит отобранные задачи через map.
-Выбрал «Завершенные». Кнопка выделилась, в списке остались задачи 1 и 10.
-Для пустого списка предусмотрел сообщение «Список задач пуст».
-*/
-
 import { demoTasks } from '../common/tasks.mjs';
 import { createTaskClient } from '../practice-05/client.mjs';
 import { useTaskData } from '../practice-08/useTaskData.mjs';

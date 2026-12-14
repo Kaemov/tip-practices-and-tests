@@ -1,11 +1,3 @@
-/* Практическая работа № 5. Запросы к API
-Запросил невыполненные задачи высокого приоритета. В строку запроса
-передал completed=false и priority=high. Получил id 4, 13 и 34.
-Количество записей совпало с meta.total (3).
-Для id 999 сервер вернул 404. Проверка response.ok позволила обработать
-этот ответ в catch и вывести тип ошибки http и код 404.
-*/
-
 export function createTaskClient(baseUrl) {
   async function requestJson(path, options) {
     const response = await fetch(new URL(path, baseUrl), options);
