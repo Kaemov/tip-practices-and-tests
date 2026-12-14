@@ -1,0 +1,1 @@
+{"name":"tip-practice-12","private":true,"scripts":{"test":"node --test store.test.mjs"}}

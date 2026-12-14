@@ -1,0 +1,7 @@
+{
+  "name": "tip-practice-03",
+  "private": true,
+  "scripts": {
+    "start": "node start.mjs"
+  }
+}

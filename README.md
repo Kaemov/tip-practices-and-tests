@@ -1,3 +1,9 @@
+# Технологии индустриального программирования
+
+[КР № 1–4 по бланкам «ТИП (3 семестр)» и соответствующие практики № 1–12](tip-js). В этом разделе находятся отчёты Word, исходники и команды запуска для JavaScript, React, Node.js и SQLite.
+
+## Материалы по Qt
+
 | № | Практическая работа | Исходник | Отчёт |
 | --- | --- | --- | --- |
 | 1 | Первый проект Qt Widgets | [Код](qt/practice-01/main.cpp) | [Проверка](qt/practice-01/README.md) |
@@ -35,4 +41,5 @@ qt-cmake -S qt -B build
 cmake --build build --parallel
 ctest --test-dir build --output-on-failure
 ```
+
 
