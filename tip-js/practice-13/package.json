@@ -1,0 +1,11 @@
+{
+  "name": "tasks-postgres",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/*.test.js",
+    "test:integration": "npm test"
+  },
+  "dependencies": { "pg": "8.16.3" }
+}

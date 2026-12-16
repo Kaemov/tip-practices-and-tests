@@ -1,0 +1,6 @@
+*
+!practice-13/
+!practice-14/
+**/node_modules
+**/.env*
+**/*.log

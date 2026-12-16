@@ -29,3 +29,10 @@ jobs:
           node practice-04/check-2-1.mjs
           node practice-12/check-query.mjs
           npm --prefix practice-12 test
+  postgres:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sh tip-js/practice-14/check.sh
+      - if: always()
+        run: cd tip-js/practice-14 && docker compose down
