@@ -1,0 +1,31 @@
+name: Проверка работ
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  qt:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: jurplel/install-qt-action@v4
+        with:
+          version: '6.8.3'
+          modules: 'qthttpserver qtwebsockets'
+      - run: cmake -S qt -B build && cmake --build build -j 3
+      - run: ctest --test-dir build --output-on-failure
+  javascript:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: tip-js
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: |
+          node practice-01/progress.js
+          node practice-02/check.mjs
+          node practice-04/check-2-1.mjs
+          node practice-12/check-query.mjs
+          npm --prefix practice-12 test
