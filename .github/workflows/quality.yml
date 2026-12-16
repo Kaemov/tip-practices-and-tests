@@ -3,16 +3,6 @@ on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
 jobs:
-  qt:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: jurplel/install-qt-action@v4
-        with:
-          version: '6.8.3'
-          modules: 'qthttpserver qtwebsockets'
-      - run: cmake -S qt -B build && cmake --build build -j 3
-      - run: ctest --test-dir build --output-on-failure
   javascript:
     runs-on: ubuntu-latest
     defaults:

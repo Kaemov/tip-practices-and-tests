@@ -15,24 +15,3 @@
 | [КР № 5](tip-js/reports/КР5_ЭФБО-16-25_КаемовЕВ.docx) | Транзакции PostgreSQL, тесты и Docker | [13](tip-js/practice-13), [14](tip-js/practice-14) |
 
 [Как запустить работы](tip-js/README.md)
-
-## Практические работы по C++ и Qt
-
-[Сборка в Qt Creator и запуск тестов](qt/README.md)
-
-| № | Тема |
-| --- | --- |
-| 1 | [Первый проект на Qt Widgets](qt/practice-01) |
-| 2 | [Интерфейс калькулятора](qt/practice-02) |
-| 3 | [Представление систем счисления](qt/practice-03) |
-| 4 | [Вещественные числа, бесконечность и NaN](qt/practice-04) |
-| 5 | [Строки и диалоговые окна](qt/practice-05) |
-| 6 | [Регулярные выражения](qt/practice-06) |
-| 7 | [Текстовые потоки и файлы](qt/practice-07) |
-| 8 | [Двоичные потоки](qt/practice-08) |
-| 9 | [Форматирование данных в JSON](qt/practice-09) |
-| 10 | [Функции и процедуры](qt/practice-10) |
-| 11 | [Адреса и указатели](qt/practice-11) |
-| 12 | [REST-клиент в Qt](qt/practice-12) |
-| 13 | [Контейнер QList](qt/practice-13) |
-| 14 | [QMap, QSet и QHash](qt/practice-14) |
