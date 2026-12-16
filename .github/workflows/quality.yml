@@ -1,5 +1,5 @@
 name: Проверка работ
-on: [push, pull_request]
+on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
 jobs:
@@ -31,13 +31,6 @@ jobs:
           npm --prefix practice-12 test
   postgres:
     runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - run: sh tip-js/practice-14/check.sh
-      - if: always()
-        run: cd tip-js/practice-14 && docker compose down
-  postgres:
-    runs-on: ubuntu-latest
     defaults:
       run:
         working-directory: tip-js/practice-14
@@ -47,11 +40,14 @@ jobs:
       - name: Снимки терминала
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y xterm xvfb imagemagick fonts-dejavu-core
+          sudo apt-get install -y xterm xvfb imagemagick fonts-dejavu-core python3-docx xauth
           xvfb-run -a bash screenshots.sh
+          /usr/bin/python3 report.py
       - uses: actions/upload-artifact@v4
         with:
           name: kr5
-          path: tip-js/practice-14/screens/*.png
+          path: |
+            tip-js/practice-14/screens/*.png
+            tip-js/reports/КР5*.docx
       - if: always()
         run: docker compose down -v
