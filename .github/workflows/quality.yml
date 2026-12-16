@@ -36,3 +36,22 @@ jobs:
       - run: sh tip-js/practice-14/check.sh
       - if: always()
         run: cd tip-js/practice-14 && docker compose down
+  postgres:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: tip-js/practice-14
+    steps:
+      - uses: actions/checkout@v4
+      - run: sh check.sh
+      - name: Снимки терминала
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y xterm xvfb imagemagick fonts-dejavu-core
+          xvfb-run -a bash screenshots.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kr5
+          path: tip-js/practice-14/screens/*.png
+      - if: always()
+        run: docker compose down -v
