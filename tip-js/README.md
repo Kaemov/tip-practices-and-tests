@@ -1,6 +1,6 @@
 # Технологии индустриального программирования, 3 семестр
 
-Трек JavaScript, React, Node.js и SQLite по бланкам «КР1–КР4 ТИП (3 семестр)».
+JavaScript, React, Node.js, SQLite, PostgreSQL и Docker.
 
 | Контрольная | Практики | Отчёт Word |
 | --- | --- | --- |
@@ -8,6 +8,7 @@
 | 2. Формы, localStorage и API | ПР 4–6 | [КР № 2](reports/КР2_ЭФБО-16-25_КаемовЕВ.docx) |
 | 3. React и Node.js | ПР 7–9 | [КР № 3](reports/КР3_ЭФБО-16-25_КаемовЕВ.docx) |
 | 4. Маршруты, SQL и хранение | ПР 10–12 | [КР № 4](reports/КР4_ЭФБО-16-25_КаемовЕВ.docx) |
+| 5. Транзакции и Docker | ПР 13–14 | [КР № 5](reports/КР5_ЭФБО-16-25_КаемовЕВ.docx) |
 
 ## Практики и запуск
 
@@ -27,5 +28,7 @@
 | [10](practice-10) | Раздельные маршруты чтения и записи | `npm --prefix practice-10 start`, затем отправить PATCH на `http://127.0.0.1:5510/api/tasks/4` с JSON `{"completed":true}` |
 | [11](practice-11) | Схема, индекс и SQL-выборка | `cd practice-11`, затем `sqlite3 -header -column :memory:`. В SQLite выполнить `.read 01_schema.sql`, `.read seed.sql`, `.read 03_queries.sql` |
 | [12](practice-12) | Построение SQL, Store и проверка сохранения в SQLite | `node practice-12/check-query.mjs`, затем `npm --prefix practice-12 test` |
+| [13](practice-13) | Транзакции и тесты API | `sh practice-14/check.sh` |
+| [14](practice-14) | Запуск сервера и базы | `cd practice-14 && docker compose up --build` |
 
 При проверке ПР № 5 запрос списка возвращает объект с массивом `tasks` и `meta.total`. Для ПР № 9 тот же адрес выдаёт JSON-массив, как требуется в КР № 3. Оба режима слушают порт 5505. Серверы запускаются только на локальном адресе.
