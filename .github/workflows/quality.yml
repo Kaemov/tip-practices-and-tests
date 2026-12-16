@@ -19,6 +19,11 @@ jobs:
           node practice-04/check-2-1.mjs
           node practice-12/check-query.mjs
           npm --prefix practice-12 test
+      - name: Проверка меню запуска
+        working-directory: .
+        run: |
+          command -v sqlite3 || sudo apt-get install -y sqlite3
+          for n in {1..12}; do bash Start.command "$n"; done
   postgres:
     runs-on: ubuntu-latest
     defaults:
